@@ -1,0 +1,71 @@
+import math
+import matplotlib.pyplot as plt
+def population_growth(initial_population, growth_rate, years):
+    """
+    Calculates population using exponential growth model.
+    Formula: P = P0 * e^(r * t)
+    Parameters:
+        initial_population (int): The starting population.
+        growth_rate (float): The growth rate as a decimal (e.g., 0.02 for 2%).
+        years (int): The number of years for projection.
+    Returns:
+        float: The projected population after the given number of years.
+    """
+    if initial_population < 0 or growth_rate < 0 or years < 0:
+        raise ValueError("Initial population, growth rate, and years must be non-negative.")
+    
+    return initial_population * math.exp(growth_rate * years)
+
+
+def population_change_linear(initial_population, annual_change, years):
+    """
+    Calculates population change using a linear model.
+    Formula: P = P0 + (change * years)
+    Parameters:
+        initial_population (int): The starting population.
+        annual_change (int): The annual population change.
+        years (int): The number of years for projection.
+
+    Returns:
+        int: The projected population after the given number of years.
+    """
+    if initial_population < 0 or annual_change < 0 or years < 0:
+        raise ValueError("Initial population, annual change, and years must be non-negative.")
+    
+    return initial_population + (annual_change * years)
+
+
+def plot_population_growth(initial_population, growth_rate, annual_change, years):
+    """
+    Plots both exponential and linear population growth models for comparison.   
+    Parameters:
+        initial_population (int): The starting population.
+        growth_rate (float): The growth rate for the exponential model.
+        annual_change (int): The annual change for the linear model.
+        years (int): The number of years for projection.
+    """
+    exponential_pop = [population_growth(initial_population, growth_rate, year) for year in range(years + 1)]
+    linear_pop = [population_change_linear(initial_population, annual_change, year) for year in range(years + 1)] 
+    plt.figure(figsize=(10, 6))
+    plt.plot(range(years + 1), exponential_pop, label='Exponential Growth', color='b')
+    plt.plot(range(years + 1), linear_pop, label='Linear Growth', color='r', linestyle='--')
+    plt.title(f"Population Growth: Exponential vs Linear (over {years} years)")
+    plt.xlabel('Years')
+    plt.ylabel('Population')
+    plt.legend()
+    plt.grid(True)
+    plt.show()
+
+if __name__ == "__main__":
+    try:
+        initial_population = int(input("Enter initial population: "))
+        growth_rate = float(input("Enter growth rate (as a decimal, e.g., 0.02 for 2%): "))
+        annual_change = int(input("Enter annual population change: "))
+        years = int(input("Enter number of years: "))
+        exp_population = population_growth(initial_population, growth_rate, years)
+        linear_population = population_change_linear(initial_population, annual_change, years)
+        print(f"\nExponential Growth Population after {years} years: {int(exp_population)}")
+        print(f"Linear Growth Population after {years} years: {linear_population}")
+        plot_population_growth(initial_population, growth_rate, annual_change, years)
+    except ValueError as e:
+        print(f"Error: {e}")
